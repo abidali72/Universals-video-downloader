@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    container_name: uvd-api
+    ports:
+      - "8000:8000"
+    environment:
+      - UVD_REDIS_URL=redis://redis:6379/0
+      - UVD_TASK_MODE=redis
+      - UVD_OUTPUT_DIR=/app/downloads
+      - UVD_COOKIES_PATH=/app/cookies
+    volumes:
+      - downloads:/app/downloads
+      - cookies:/app/cookies
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build: .
+    container_name: uvd-worker
+    command: rq worker downloads --url redis://redis:6379/0
+    environment:
+      - UVD_REDIS_URL=redis://redis:6379/0
+      - UVD_TASK_MODE=redis
+      - UVD_OUTPUT_DIR=/app/downloads
+      - UVD_COOKIES_PATH=/app/cookies
+    volumes:
+      - downloads:/app/downloads
+      - cookies:/app/cookies
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: uvd-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  downloads:
+  cookies:
+  redis-data:
+

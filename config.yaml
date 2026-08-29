@@ -1,0 +1,36 @@
+# Universal Video Downloader configuration
+# Every value can be overridden with a UVD_* environment variable.
+
+output_dir: ./downloads
+max_concurrent_downloads: 3
+timeout: 300
+max_retries: 3
+rate_limit: 10            # requests per second
+allowed_qualities: [best, 4320p, 2160p, 1440p, 1080p, 720p, 480p, 360p, 144p, audio]
+audio_quality: 192           # default MP3 bitrate (kbps) for audio-only downloads
+cookies_path: ./cookies
+log_level: INFO
+max_file_size: 1073741824 # 1GB
+concurrent_fragment_downloads: 4 # parallel DASH/HLS fragments (speed)
+redis_url: redis://localhost:6379/0
+
+platforms:
+  youtube:
+    enabled: true
+    default_quality: 1080p
+  tiktok:
+    enabled: true
+    remove_watermark: true
+  instagram:
+    enabled: true
+    download_stories: true
+  rednote:
+    enabled: true
+    proxy: optional
+  facebook:
+    enabled: true
+    cookies_required: true
+  snapchat:
+    enabled: true
+    public_only: true
+

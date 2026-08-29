@@ -1,0 +1,26 @@
+# Universal Video Downloader - example batch file
+# One URL per line; lines starting with '#' are ignored.
+
+# YouTube
+https://www.youtube.com/watch?v=dQw4w9WgXcQ
+https://youtu.be/dQw4w9WgXcQ
+https://www.youtube.com/shorts/ABCDEFGHIJK
+
+# TikTok (replace with a real video ID)
+https://www.tiktok.com/@user/video/1234567890123456789
+
+# Instagram (replace with a real shortcode)
+https://www.instagram.com/reel/ABC123def456/
+https://www.instagram.com/p/ABC123def456/
+
+# RedNote / Xiaohongshu (replace with a real note id)
+https://www.xiaohongshu.com/explore/1234567890123456789
+https://xhslink.com/a/ABCDEF
+
+# Facebook (replace with a real video id)
+https://www.facebook.com/watch?v=123456789012345
+https://fb.watch/abc123/
+
+# Snapchat (public Spotlight links only)
+https://www.snapchat.com/spotlight/abc123
+
